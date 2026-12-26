@@ -1,0 +1,46 @@
+[
+ {
+  "id": "hamster-home",
+  "name": "햄스터 집 찾기",
+  "emoji": "🐹",
+  "type": "퍼즐 게임",
+  "url": "https://hoony8355.github.io/hamster-home/",
+  "repo": "hoony8355/hamster-home",
+  "created": "2026-12-27",
+  "status": "live",
+  "adsense": "pending",
+  "tracking": true,
+  "idea": "퀸즈/스타배틀 방식 숫자 없는 논리 퍼즐(유행 중인 햄스터 배치 퍼즐 참고)",
+  "checks": {
+   "ads_txt": true,
+   "privacy": true,
+   "sitemap": true,
+   "search_console": false,
+   "adsense_review": false,
+   "promo": false
+  },
+  "notes": "데일리 퍼즐 + 5~10 사이즈 연습 모드. 2026-12-27 첫 배포."
+ },
+ {
+  "id": "knight-tour-ko",
+  "name": "기사의 여행",
+  "emoji": "♞",
+  "type": "퍼즐 게임",
+  "url": "https://hoony8355.github.io/knight-tour-ko/",
+  "repo": "hoony8355/knight-tour-ko",
+  "created": "2025-12-01",
+  "status": "live",
+  "adsense": "pending",
+  "tracking": false,
+  "idea": "데블스 플랜 시즌2 체스 퍼즐. 다국어(9개) 버전, 커스텀 퍼즐 빌더",
+  "checks": {
+   "ads_txt": true,
+   "privacy": false,
+   "sitemap": true,
+   "search_console": false,
+   "adsense_review": false,
+   "promo": false
+  },
+  "notes": "기존 사이트. 방문 집계 미설치(GA/Clarity로 확인). 날짜는 대략값."
+ }
+]
