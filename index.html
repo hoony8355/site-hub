@@ -61,7 +61,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 var CHECKS={ads_txt:'ads.txt',privacy:'개인정보처리방침',sitemap:'사이트맵',search_console:'서치콘솔 등록',adsense_review:'애드센스 승인',promo:'홍보 시작'};
 function sumRange(days,from,to,k){var t=0;for(var i=from;i<=to;i++){var d=days&&days[dkey(i)];if(d)t+=d[k]||0}return t}
 function spark(days,w,h){var vals=[];for(var i=13;i>=0;i--){var d=days&&days[dkey(i)];vals.push(d?d.v||0:0)}var m=Math.max.apply(null,vals.concat([1]));
- var bw=w/14,s='<svg width="'+w+'" height="'+(h+14)+'" viewBox="0 0 '+w+' '+(h+14)+'">';
+ var bw=w/14,s='<svg '+(w>300?'style="width:100%;height:auto"':'width="'+w+'" height="'+(h+14)+'"')+' viewBox="0 0 '+w+' '+(h+14)+'">';
  vals.forEach(function(v,i){var bh=Math.max(1,v/m*h);s+='<rect x="'+(i*bw+1)+'" y="'+(h-bh)+'" width="'+(bw-2)+'" height="'+bh+'" rx="2" fill="#3d63dd" opacity="'+(i===13?1:.6)+'"><title>'+dkey(13-i)+': '+v+'</title></rect>'});
  s+='<text x="0" y="'+(h+11)+'">'+dkey(13).slice(4,6)+'/'+dkey(13).slice(6)+'</text><text x="'+w+'" y="'+(h+11)+'" text-anchor="end">오늘</text></svg>';return s}
 function render(sites,stats){
@@ -72,7 +72,7 @@ function render(sites,stats){
  $('sub').textContent='사이트 '+sites.length+'개 · 마지막 갱신 '+kst().toISOString().slice(5,16).replace('T',' ')+' KST';
  var rev=LS.rev.reduce(function(a,r){return a+(+r.amt||0)},0);
  $('kpis').innerHTML=[['사이트 수',sites.length],['오늘 방문',fmt(tV)],['7일 방문',fmt(t7)],['7일 순방문',fmt(tU)],['7일 플레이',fmt(tP)],['7일 클리어',fmt(tC)],['누적 수익(입력)',fmt(rev)+'원']].map(function(x){return '<div class="kpi"><span class="muted">'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('');
- $('totalChart').innerHTML=spark(totDays,Math.min(920,window.innerWidth-60),90);
+ $('totalChart').innerHTML=spark(totDays,700,90);
  $('sumTbl').innerHTML='<tr><th>사이트</th><th>오늘</th><th>7일</th><th>30일</th><th>순방문(7일)</th><th>플레이</th><th>클리어</th></tr>'+sites.map(function(s){return '<tr><td>'+esc(s.emoji)+' '+esc(s.name)+(s.tracking?'':' <span class="muted">(집계 미설치)</span>')+'</td><td>'+fmt(s.today)+'</td><td>'+fmt(s.v7)+'</td><td>'+fmt(s.v30)+'</td><td>'+fmt(s.u7)+'</td><td>'+fmt(s.p7)+'</td><td>'+fmt(s.c7)+'</td></tr>'}).join('');
  $('sites').innerHTML=sites.map(function(s){var L=LS.sites[s.id]||{};var checks=Object.assign({},s.checks||{},L.checks||{});
   var st=s.status==='live'?'<span class="badge b-live">운영중</span>':'<span class="badge b-off">'+esc(s.status)+'</span>';
