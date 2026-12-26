@@ -15,11 +15,11 @@
    "ads_txt": true,
    "privacy": true,
    "sitemap": true,
-   "search_console": false,
+   "search_console": true,
    "adsense_review": false,
    "promo": false
   },
-  "notes": "데일리 퍼즐 + 연습 모드 + 랭킹(2026-12-27 추가). 랭킹: 시간+페널티 낮은 순."
+  "notes": "데일리 퍼즐 + 연습 모드 + 랭킹(2026-12-27 추가). 랭킹: 시간+페널티 낮은 순. 서치콘솔 등록·사이트맵 제출 2026-12-27."
  },
  {
   "id": "knight-tour-ko",
@@ -37,11 +37,11 @@
    "ads_txt": true,
    "privacy": false,
    "sitemap": true,
-   "search_console": false,
+   "search_console": true,
    "adsense_review": false,
    "promo": false
   },
-  "notes": "기존 사이트. 방문 집계 미설치(GA/Clarity로 확인). 날짜는 대략값."
+  "notes": "기존 사이트. 방문 집계 미설치(GA/Clarity로 확인). 날짜는 대략값. 서치콘솔 등록·사이트맵 제출 2026-12-27."
  },
  {
   "id": "apple-ten",
@@ -59,11 +59,11 @@
    "ads_txt": true,
    "privacy": true,
    "sitemap": true,
-   "search_console": false,
+   "search_console": true,
    "adsense_review": false,
    "promo": false
   },
-  "notes": "랭킹: 점수 높은 순."
+  "notes": "랭킹: 점수 높은 순. 서치콘솔 등록·사이트맵 제출 2026-12-27."
  },
  {
   "id": "zip-path",
@@ -81,11 +81,11 @@
    "ads_txt": true,
    "privacy": true,
    "sitemap": true,
-   "search_console": false,
+   "search_console": true,
    "adsense_review": false,
    "promo": false
   },
-  "notes": "랭킹: 합산 시간 낮은 순, 힌트 +10초."
+  "notes": "랭킹: 합산 시간 낮은 순, 힌트 +10초. 서치콘솔 등록·사이트맵 제출 2026-12-27."
  },
  {
   "id": "rare-answer",
@@ -103,11 +103,11 @@
    "ads_txt": true,
    "privacy": true,
    "sitemap": true,
-   "search_console": false,
+   "search_console": true,
    "adsense_review": false,
    "promo": false
   },
-  "notes": "48개 주제 약 8,765개 정답. 희귀도 등급은 수작업이라 검수 필요."
+  "notes": "48개 주제 약 8,765개 정답. 희귀도 등급은 수작업이라 검수 필요. 서치콘솔 등록·사이트맵 제출 2026-12-27."
  },
  {
   "id": "chosung-quiz",
@@ -125,11 +125,11 @@
    "ads_txt": true,
    "privacy": true,
    "sitemap": true,
-   "search_console": false,
+   "search_console": true,
    "adsense_review": false,
    "promo": false
   },
-  "notes": "문제 915개 13개 카테고리."
+  "notes": "문제 915개 13개 카테고리. 서치콘솔 등록·사이트맵 제출 2026-12-27."
  },
  {
   "id": "sigungu-shape",
@@ -147,10 +147,10 @@
    "ads_txt": true,
    "privacy": true,
    "sitemap": true,
-   "search_console": false,
+   "search_console": true,
    "adsense_review": false,
    "promo": false
   },
-  "notes": "250개 지역, 통계청 2018 데이터 CC BY 4.0 출처 표기."
+  "notes": "250개 지역, 통계청 2018 데이터 CC BY 4.0 출처 표기. 서치콘솔 등록·사이트맵 제출 2026-12-27."
  }
 ]
