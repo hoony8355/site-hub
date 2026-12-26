@@ -73,7 +73,7 @@ function render(sites,stats){
  var rev=LS.rev.reduce(function(a,r){return a+(+r.amt||0)},0);
  $('kpis').innerHTML=[['사이트 수',sites.length],['오늘 방문',fmt(tV)],['7일 방문',fmt(t7)],['7일 순방문',fmt(tU)],['7일 플레이',fmt(tP)],['7일 클리어',fmt(tC)],['7일 랭킹 등록',fmt(tR)],['누적 수익(입력)',fmt(rev)+'원']].map(function(x){return '<div class="kpi"><span class="muted">'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join('');
  $('totalChart').innerHTML=spark(totDays,700,90);
- $('sumTbl').innerHTML='<tr><th>사이트</th><th>오늘</th><th>7일</th><th>30일</th><th>순방문(7일)</th><th>플레이</th><th>클리어</th><th>랭킹등록</th></tr>'+sites.map(function(s){return '<tr><td>'+esc(s.emoji)+' '+esc(s.name)+(s.tracking?'':' <span class="muted">(집계 미설치)</span>')+'</td><td>'+fmt(s.today)+'</td><td>'+fmt(s.v7)+'</td><td>'+fmt(s.v30)+'</td><td>'+fmt(s.u7)+'</td><td>'+fmt(s.p7)+'</td><td>'+fmt(s.c7)+'</td></tr>'}).join('');
+ $('sumTbl').innerHTML='<tr><th>사이트</th><th>오늘</th><th>7일</th><th>30일</th><th>순방문(7일)</th><th>플레이</th><th>클리어</th><th>랭킹등록</th></tr>'+sites.map(function(s){return '<tr><td>'+esc(s.emoji)+' '+esc(s.name)+(s.tracking?'':' <span class="muted">(집계 미설치)</span>')+'</td><td>'+fmt(s.today)+'</td><td>'+fmt(s.v7)+'</td><td>'+fmt(s.v30)+'</td><td>'+fmt(s.u7)+'</td><td>'+fmt(s.p7)+'</td><td>'+fmt(s.c7)+'</td><td>'+fmt(s.r7)+'</td></tr>'}).join('');
  $('sites').innerHTML=sites.map(function(s){var L=LS.sites[s.id]||{};var checks=Object.assign({},s.checks||{},L.checks||{});
   var st=s.status==='live'?'<span class="badge b-live">운영중</span>':'<span class="badge b-off">'+esc(s.status)+'</span>';
   var ad={pending:'<span class="badge b-pending">애드센스 승인 대기</span>',approved:'<span class="badge b-live">애드센스 승인</span>',none:'<span class="badge">광고 없음</span>'}[(L.adsense||s.adsense)]||'';
