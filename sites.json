@@ -284,5 +284,181 @@
       "promo": false
     },
     "notes": "랭킹: 10초 CPS 높은 순, 25 CPS 초과 제외. 서치콘솔 등록·사이트맵 제출 2026-12-27."
+  },
+  {
+    "id": "cube-count",
+    "name": "큐브 세기",
+    "emoji": "🧊",
+    "type": "관찰 퀴즈 (데블스 플랜 시즌3)",
+    "url": "https://hoony8355.github.io/cube-count/",
+    "repo": "hoony8355/cube-count",
+    "created": "2026-12-28",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "idea": "데블스 플랜 시즌3 큐브 세기 규칙 기반 비공식 팬 게임. 아이소메트릭 큐브 더미의 총 개수를 가장 빨리 맞히는 연습·10문제 타임어택·랭킹전.",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "랭킹: 10문제 총 시간(오답 20초 잠금 포함) 낮은 순. 비공식 팬 사이트(넷플릭스 무관). 서치콘솔 사이트맵 제출 2026-12-28."
+  },
+  {
+    "id": "rect-count",
+    "name": "네모 세기",
+    "emoji": "🔢",
+    "type": "계산 퍼즐 (데블스 플랜 시즌3)",
+    "url": "https://hoony8355.github.io/rect-count/",
+    "repo": "hoony8355/rect-count",
+    "created": "2026-12-28",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "idea": "데블스 플랜 시즌3 네모 세기 규칙 기반 비공식 팬 게임. 숫자판에서 합이 타깃인 직사각형 개수를 세는 10문제 타임어택과 컴퓨터 버저 대결(2선승).",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "랭킹: 보통(7x7) 10문제 총 시간 낮은 순, 오답·시간초과 +15초. 비공식 팬 사이트(넷플릭스 무관). 서치콘솔 사이트맵 제출 2026-12-28."
+  },
+  {
+    "id": "equation-lights",
+    "name": "수식 신호등",
+    "emoji": "🚦",
+    "type": "추리 퍼즐 (데블스 플랜 시즌3)",
+    "url": "https://hoony8355.github.io/equation-lights/",
+    "repo": "hoony8355/equation-lights",
+    "created": "2026-12-28",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "idea": "데블스 플랜 시즌3 결승 게임 수식 신호등 규칙 기반 비공식 팬 게임. 9칸 수식을 빨강·노랑·초록 신호로 추리하는 데일리 수식 퍼즐.",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "랭킹: 데일리 시도 횟수 적은 순(성공 시만 제출). 비공식 팬 사이트(넷플릭스 무관). 서치콘솔 사이트맵 제출 2026-12-28."
+  },
+  {
+    "id": "memory-poker",
+    "name": "기억 포커",
+    "emoji": "🃏",
+    "type": "기억력 게임 (데블스 플랜 시즌3)",
+    "url": "https://hoony8355.github.io/memory-poker/",
+    "repo": "hoony8355/memory-poker",
+    "created": "2026-12-28",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "idea": "데블스 플랜 시즌3 기억 포커 규칙 기반 비공식 팬 게임. 카드 16장을 20초 외우고 공유 카드와 합쳐 컴퓨터와 족보 대결, 연승 도전.",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "랭킹: 연승 도전 누적 점수 높은 순(난이도 배수 반영). 비공식 팬 사이트(넷플릭스 무관). 서치콘솔 사이트맵 제출 2026-12-28."
+  },
+  {
+    "id": "magic-square-7",
+    "name": "신의 시험 마방진",
+    "emoji": "🔮",
+    "type": "숫자 퍼즐 (데블스 플랜 시즌3)",
+    "url": "https://hoony8355.github.io/magic-square-7/",
+    "repo": "hoony8355/magic-square-7",
+    "created": "2026-12-28",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "idea": "데블스 플랜 시즌3 신의 시험(7x7 마방진, 합 175) 규칙 기반 비공식 팬 게임. 3x3~7x7 마방진, 힌트와 시간 랭킹.",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "랭킹: 7x7(위)·5x5 빈 판 클리어 시간 낮은 순. 비공식 팬 사이트(넷플릭스 무관). 서치콘솔 사이트맵 제출 2026-12-28."
+  },
+  {
+    "id": "fence-loop",
+    "name": "울타리 치기",
+    "emoji": "🚧",
+    "type": "루프 퍼즐 (데블스 플랜 시즌3)",
+    "url": "https://hoony8355.github.io/fence-loop/",
+    "repo": "hoony8355/fence-loop",
+    "created": "2026-12-28",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "idea": "데블스 플랜 시즌3 유배지 울타리 치기(슬리더링크 규칙) 비공식 팬 게임. 유일해 보장 데일리 7x7과 5x5·7x7·10x10 연습.",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "랭킹: 데일리 7x7 완성 시간(힌트/오류표시 패널티 포함) 낮은 순. 비공식 팬 사이트(넷플릭스 무관). 서치콘솔 사이트맵 제출 2026-12-28."
+  },
+  {
+    "id": "heavy-13",
+    "name": "무거운 13",
+    "emoji": "🪨",
+    "type": "눈치 게임 (데블스 플랜 시즌3)",
+    "url": "https://hoony8355.github.io/heavy-13/",
+    "repo": "hoony8355/heavy-13",
+    "created": "2026-12-28",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "idea": "데블스 플랜 시즌3 감옥 매치 무거운 13 규칙 기반 비공식 팬 게임. 컴퓨터 3~6명(소심/도박/계산형)과 14라운드 눈치 대결.",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "랭킹: 정식 14라운드 점수(벌점·순위·난이도 반영) 높은 순. 비공식 팬 사이트(넷플릭스 무관). 서치콘솔 사이트맵 제출 2026-12-28."
+  },
+  {
+    "id": "point-omok",
+    "name": "포인트 오목",
+    "emoji": "⚫",
+    "type": "심리 보드게임 (데블스 플랜 시즌3)",
+    "url": "https://hoony8355.github.io/point-omok/",
+    "repo": "hoony8355/point-omok",
+    "created": "2026-12-28",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "idea": "데블스 플랜 시즌3 유배지 최종전 포인트 오목 규칙 기반 비공식 팬 게임. 세 점에 포인트를 몰래 걸어 5목을 먼저 만드는 AI 대전(3단계, 연승 랭킹).",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "랭킹: 연승 도전 누적 점수 높은 순. 비공식 팬 사이트(넷플릭스 무관). 서치콘솔 사이트맵 제출 2026-12-28."
   }
 ]
