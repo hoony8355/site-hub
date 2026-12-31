@@ -1,4 +1,4 @@
-/* HubKit v1.3.1 - 방문 집계 + 닉네임 랭킹 공용 모듈 (site-hub). 게임 페이지에서 <script src="https://hoony8355.github.io/site-hub/hubkit.js"></script> 로 불러온다. */
+/* HubKit v1.3.2 - 방문 집계 + 닉네임 랭킹 공용 모듈 (site-hub). 게임 페이지에서 <script src="https://hoony8355.github.io/site-hub/hubkit.js"></script> 로 불러온다. */
 /* Clarity: 게임 사이트 공용 프로젝트(zzvy5ovfmq). ?_test=1 이면 제외 */
 /* v1.3: 첫 화면 렌더링을 방해하지 않도록 로드 후 3초 뒤(또는 첫 터치 시) 불러온다 */
 (function(){try{if(/[?&]_test=1/.test(location.search))return;if(window.clarity)return;var done=false;function go(){if(done)return;done=true;try{(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zzvy5ovfmq")}catch(e){}}
@@ -7,7 +7,7 @@ function later(){setTimeout(go,3000)}if(document.readyState==='complete')later()
 (function(){
 var DB='https://knight-tour-ranking-default-rtdb.asia-southeast1.firebasedatabase.app';
 var HK=window.HubKit={};var CFG={site:'',order:'desc',unit:'점',fmt:null,name:'',lang:'ko'};
-function T(ko,en){return CFG.lang==='en'&&en?en:ko}
+function T(ko,en){if(CFG.lang==='en'&&en){var D=window.HK_I18N;return (D&&D[en])||en}return ko}
 function ymd(d){return d.toISOString().slice(0,10).replace(/-/g,'')}
 function kst(){return new Date(Date.now()+324e5)}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
