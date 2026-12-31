@@ -904,5 +904,74 @@
       "promo": false
     },
     "notes": "영어 버전. 한국어판과 별도 랭킹(site id knight-tour-en). 2026-12-31 추가."
+  },
+  {
+    "id": "reaction-test-en",
+    "name": "Reaction Time Test",
+    "emoji": "⚡",
+    "type": "English · Test (time ranking)",
+    "url": "https://hoony8355.github.io/reaction-test/en/",
+    "repo": "hoony8355/reaction-test",
+    "created": "2026-12-31",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "lang": "en",
+    "idea": "reaction-test 영어판(reaction time test 해외 수요)",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "영어 버전. 한국어판과 별도 랭킹(site id reaction-test-en). 2026-12-31 추가."
+  },
+  {
+    "id": "color-sense-en",
+    "name": "Color Sense Test",
+    "emoji": "🎨",
+    "type": "English · Test (score ranking)",
+    "url": "https://hoony8355.github.io/color-sense/en/",
+    "repo": "hoony8355/color-sense",
+    "created": "2026-12-31",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "lang": "en",
+    "idea": "color-sense 영어판(color test/odd color out)",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "영어 버전. 한국어판과 별도 랭킹(site id color-sense-en). 2026-12-31 추가."
+  },
+  {
+    "id": "zip-path-en",
+    "name": "Zip Path",
+    "emoji": "🧵",
+    "type": "English · Puzzle (time ranking)",
+    "url": "https://hoony8355.github.io/zip-path/en/",
+    "repo": "hoony8355/zip-path",
+    "created": "2026-12-31",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "lang": "en",
+    "idea": "zip-path 영어판(Zip/path puzzle 수요)",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "영어 버전. 한국어판과 별도 랭킹(site id zip-path-en). 2026-12-31 추가."
   }
 ]
