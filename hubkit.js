@@ -1,4 +1,4 @@
-/* HubKit v1.3 - 방문 집계 + 닉네임 랭킹 공용 모듈 (site-hub). 게임 페이지에서 <script src="https://hoony8355.github.io/site-hub/hubkit.js"></script> 로 불러온다. */
+/* HubKit v1.3.1 - 방문 집계 + 닉네임 랭킹 공용 모듈 (site-hub). 게임 페이지에서 <script src="https://hoony8355.github.io/site-hub/hubkit.js"></script> 로 불러온다. */
 /* Clarity: 게임 사이트 공용 프로젝트(zzvy5ovfmq). ?_test=1 이면 제외 */
 /* v1.3: 첫 화면 렌더링을 방해하지 않도록 로드 후 3초 뒤(또는 첫 터치 시) 불러온다 */
 (function(){try{if(/[?&]_test=1/.test(location.search))return;if(window.clarity)return;var done=false;function go(){if(done)return;done=true;try{(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zzvy5ovfmq")}catch(e){}}
@@ -105,14 +105,15 @@ function panel(){css();var s=HK.streak(),g=todayGames().length,m=document.create
 /* 홈 화면 추가: 사이트별 매니페스트를 즉석 생성하고 루트 서비스워커(/sw.js)를 등록한다 */
 function emojiOf(){var h=document.querySelector('h1'),t=h?h.textContent:document.title,m=t&&t.match(/\p{Extended_Pictographic}/u);return m?m[0]:'🎮'}
 function icon(sz,emo,bg){var c=document.createElement('canvas');c.width=c.height=sz;var x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,sz,sz);x.font=Math.round(sz*.56)+'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(emo,sz/2,sz*.54);return c.toDataURL('image/png')}
-function pwa(){if(document.querySelector('link[rel=manifest]'))return;
+function regSW(){try{if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){})}catch(e){}}
+function pwa(){if(document.querySelector('link[rel=manifest]')){regSW();return}
  var mt=document.querySelector('meta[name=theme-color]'),th=(mt&&mt.content)||'#3d3d8f',emo=emojiOf(),dir=location.pathname.replace(/[^\/]*$/,''),nm=(CFG.name||document.title).slice(0,40);
  var i1=icon(192,emo,th),i5=icon(512,emo,th);
  var man={name:nm,short_name:nm.slice(0,12),start_url:location.origin+dir+'?utm_source=pwa&utm_medium=homescreen',scope:location.origin+dir,display:'standalone',background_color:th,theme_color:th,lang:CFG.lang,icons:[{src:i1,sizes:'192x192',type:'image/png',purpose:'any'},{src:i5,sizes:'512x512',type:'image/png',purpose:'any'}]};
  var l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/manifest+json'}));document.head.appendChild(l);
  var a=document.createElement('link');a.rel='apple-touch-icon';a.href=i1;document.head.appendChild(a);
  var mm=document.createElement('meta');mm.name='mobile-web-app-capable';mm.content='yes';document.head.appendChild(mm);
- if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{scope:'/'}).catch(function(){})}
+ regSW()}
 function setup(){try{pwa()}catch(e){}try{chip()}catch(e){}}
 /* 게임 종료 시 다음 게임 추천 (같은 계열 우선, 오늘 안 한 게임 우선) */
 function onComplete(){setTimeout(showNext,2200)}

@@ -835,5 +835,74 @@
       "promo": false
     },
     "notes": "GSC 쿼리 \"데블스플랜 게임 사이트\" 노출 약 900/28일, CTR 1% → 랜딩으로 포착. 서치콘솔 사이트맵 제출 필요."
+  },
+  {
+    "id": "cps-test-en",
+    "name": "CPS Test",
+    "emoji": "🖱️",
+    "type": "English · Tool (score ranking)",
+    "url": "https://hoony8355.github.io/cps-test/en/",
+    "repo": "hoony8355/cps-test",
+    "created": "2026-12-31",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "lang": "en",
+    "idea": "cps-test 영어판(해외 검색 수요: CPS test, click speed test)",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "영어 버전. 한국어판과 별도 랭킹(site id cps-test-en). 2026-12-31 추가."
+  },
+  {
+    "id": "hamster-home-en",
+    "name": "Hamster Home",
+    "emoji": "🐹",
+    "type": "English · Puzzle (time ranking)",
+    "url": "https://hoony8355.github.io/hamster-home/en/",
+    "repo": "hoony8355/hamster-home",
+    "created": "2026-12-31",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "lang": "en",
+    "idea": "hamster-home 영어판(Queens/Star Battle 계열 퍼즐 수요)",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "영어 버전. 한국어판과 별도 랭킹(site id hamster-home-en). 2026-12-31 추가."
+  },
+  {
+    "id": "knight-tour-en",
+    "name": "Knight's Tour Puzzle",
+    "emoji": "♞",
+    "type": "English · Puzzle (time ranking)",
+    "url": "https://hoony8355.github.io/knight-tour-ko/en/",
+    "repo": "hoony8355/knight-tour-ko",
+    "created": "2026-12-31",
+    "status": "live",
+    "adsense": "pending",
+    "tracking": true,
+    "lang": "en",
+    "idea": "knight-tour-ko 영어 페이지에 HubKit 연결",
+    "checks": {
+      "ads_txt": true,
+      "privacy": true,
+      "sitemap": true,
+      "search_console": false,
+      "adsense_review": false,
+      "promo": false
+    },
+    "notes": "영어 버전. 한국어판과 별도 랭킹(site id knight-tour-en). 2026-12-31 추가."
   }
 ]
