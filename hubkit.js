@@ -1,4 +1,4 @@
-/* HubKit v1.1 - 방문 집계 + 닉네임 랭킹 공용 모듈 (site-hub). 게임 페이지에서 <script src="https://hoony8355.github.io/site-hub/hubkit.js"></script> 로 불러온다. */
+/* HubKit v1.2 - 방문 집계 + 닉네임 랭킹 공용 모듈 (site-hub). 게임 페이지에서 <script src="https://hoony8355.github.io/site-hub/hubkit.js"></script> 로 불러온다. */
 /* Clarity: 게임 사이트 공용 프로젝트(zzvy5ovfmq). ?_test=1 이면 제외 */
 (function(){try{if(/[?&]_test=1/.test(location.search))return;if(window.clarity)return;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zzvy5ovfmq")}catch(e){}})();
 (function(){
@@ -50,8 +50,20 @@ HK.renderBoard=function(el,o){css();o=o||{};var cur='d';el.className=(el.classNa
   var idx=rows.findIndex(function(r){return r.n===me});foot.textContent=(idx>=0?'내 순위: '+(idx+1)+'위 · ':'')+'참가자 '+rows.length+(rows.length>=100?'+':'')+'명'}).catch(function(){ol.innerHTML='<li class="hk-muted">랭킹을 불러오지 못했어요.</li>'})}
  el.querySelectorAll('.hk-tabs button').forEach(function(bt){bt.onclick=function(){el.querySelectorAll('.hk-tabs button').forEach(function(x){x.classList.remove('on')});bt.classList.add('on');cur=bt.dataset.k;load()}});
  load();return {refresh:load}};
-/* 공유: 클립보드/Web Share */
-HK.share=function(text,btn){if(navigator.share){navigator.share({text:text}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){if(btn){var o=btn.textContent;btn.textContent='✅ 복사됨';setTimeout(function(){btn.textContent=o},1500)}})}else{prompt('복사해서 공유하세요',text)}};
-/* 다른 게임 링크 (허브의 sites.json 기반) */
-HK.moreGames=function(el){css();fetch('https://hoony8355.github.io/site-hub/sites.json').then(function(r){return r.json()}).then(function(a){var h='<div style="font-weight:700;margin-bottom:4px">🎮 다른 게임도 해보세요</div>';a.filter(function(s){return s.id!==CFG.site&&s.status==='live'&&s.promote!==false}).forEach(function(s){h+='<a href="'+s.url+'">'+s.emoji+' '+s.name+'</a>'});el.className=(el.className||'')+' hk-box hk-more';el.innerHTML=h}).catch(function(){})};
+/* 공유: 클립보드/Web Share (UTM 부착 + GA 이벤트 + 도전 문구) */
+var LAND='https://hoony8355.github.io/devils-plan/';
+function utm(t){t=String(t);return t.replace(/(https:\/\/hoony8355\.github\.io\/[^\s?#]*)(?=\s|$)/g,function(u){return (/도전/.test(t)?'':'나보다 잘할 수 있을까? 👇\n')+u+'?utm_source=share&utm_medium=card&utm_campaign='+(CFG.site||'hub')})}
+HK.share=function(text,btn){text=utm(text);try{if(window.gtag)gtag('event','share',{method:navigator.share?'webshare':'copy',content_type:'game',item_id:CFG.site})}catch(e){}
+if(navigator.share){navigator.share({text:text}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){if(btn){var o=btn.textContent;btn.textContent='✅ 복사됨';setTimeout(function(){btn.textContent=o},1500)}})}else{prompt('복사해서 공유하세요',text)}};
+function isDev(s){return s&&(/데블스 플랜/.test(s.type||'')||s.id==='knight-tour-ko')}
+/* 다른 게임 링크 (허브의 sites.json 기반). 데블스 플랜 게임이면 모음 페이지 링크와 친구 공유 버튼을 함께 보여 준다 */
+HK.moreGames=function(el){css();fetch('https://hoony8355.github.io/site-hub/sites.json').then(function(r){return r.json()}).then(function(a){var me=a.filter(function(s){return s.id===CFG.site})[0],dev=isDev(me);var h='<div style="font-weight:700;margin-bottom:4px">🎮 다른 게임도 해보세요</div>';
+if(dev)h+='<a href="'+LAND+'?utm_source=game&utm_medium=more&utm_campaign='+CFG.site+'" style="font-weight:700">🎲 데블스 플랜 게임 모음 전체 보기</a>';
+h+='<a href="#" class="hk-sharegame">📣 친구에게 이 게임 공유하기</a>';
+var l=a.filter(function(s){return s.id!==CFG.site&&s.status==='live'&&s.promote!==false});if(dev)l.sort(function(x,y){return (isDev(y)?1:0)-(isDev(x)?1:0)});
+l.forEach(function(s){h+='<a href="'+s.url+'">'+s.emoji+' '+s.name+'</a>'});el.className=(el.className||'')+' hk-box hk-more';el.innerHTML=h;
+var b=el.querySelector('.hk-sharegame');if(b)b.onclick=function(e){e.preventDefault();HK.share('🎮 '+(CFG.name||document.title)+' 같이 해봐요!\n'+location.origin+location.pathname,b)}}).catch(function(){})};
+/* 데블스 플랜 게임 목록 박스 (게임 페이지가 아닌 곳, 예: knight-tour-ko 에서 사용) */
+HK.devils=function(el){css();fetch('https://hoony8355.github.io/site-hub/sites.json').then(function(r){return r.json()}).then(function(a){var h='<div style="font-weight:700;margin-bottom:4px">🎲 데블스 플랜 게임 더 해보기 <small style="font-weight:400">(비공식 팬 게임)</small></div><a href="'+LAND+'?utm_source=game&utm_medium=devils&utm_campaign='+CFG.site+'" style="font-weight:700">전체 모음 보기 →</a>';
+a.filter(function(s){return s.id!==CFG.site&&s.status==='live'&&isDev(s)&&s.promote!==false}).forEach(function(s){h+='<a href="'+s.url+'">'+s.emoji+' '+s.name+'</a>'});el.className=(el.className||'')+' hk-box hk-more';el.innerHTML=h}).catch(function(){})};
 })();
