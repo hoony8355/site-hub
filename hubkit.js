@@ -119,9 +119,10 @@ function setup(){try{pwa()}catch(e){}try{chip()}catch(e){}}
 function onComplete(){setTimeout(showNext,2200)}
 function baseType(t){return String(t||'').replace(/\s*\(.*$/,'')}
 function showNext(){if(document.getElementById('hk-next'))return;var now=Date.now(),last=+ls(PF+'hk_nx')||0;if(now-last<90000)return;
- getSites().then(function(a){var id=SID(),me=a.filter(function(s){return s.id===id})[0]||{},played=todayGames(),dev=isDev(me)||/devils|gem-market/.test(id);
-  var c=a.filter(function(s){return s.id!==id&&s.status==='live'&&s.promote!==false&&langOk(s)&&!/랜딩/.test(s.type||'')});if(!c.length)return;
-  c.forEach(function(s){s._r=Math.random()+(played.indexOf(s.id)<0?2:0)+((dev?isDev(s):baseType(s.type)===baseType(me.type))?1:0)});
+ getSites().then(function(a){var id=SID(),me=a.filter(function(s){return s.id===id||String(s.url||'').split('/')[3]===id})[0]||{},played=todayGames(),dev=isDev(me)||/devils|gem-market/.test(id);
+  function seg(s){return String(s.url||'').split('/')[3]||s.id}
+  var c=a.filter(function(s){return seg(s)!==id&&s.status==='live'&&s.promote!==false&&langOk(s)&&!/랜딩/.test(s.type||'')});if(!c.length)return;
+  c.forEach(function(s){s._r=Math.random()+(played.indexOf(seg(s))<0?2:0)+((dev?isDev(s):baseType(s.type)===baseType(me.type))?1:0)});
   c.sort(function(x,y){return y._r-x._r});var pick=c.slice(0,3);ls(PF+'hk_nx',String(now));
   var e=document.createElement('div');e.id='hk-next';css();
   var st=HK.streak(),links=pick.map(function(s){return '<a href="'+s.url+'?utm_source=game&utm_medium=next&utm_campaign='+encodeURIComponent(id)+'" data-id="'+s.id+'">'+s.emoji+' '+s.name+'</a>'}).join('');
